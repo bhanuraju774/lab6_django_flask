@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Flask Home</title>
+</head>
+<body>
+    <h1>Welcome to Flask!</h1>
+    <p>Enter your name to receive a personalized greeting.</p>
+    {% if error %}<p role="alert">{{ error }}</p>{% endif %}
+    <form action="{{ url_for('greet') }}" method="post">
+        <label for="name">Your name:</label>
+        <input id="name" name="name" type="text" required>
+        <button type="submit">Submit</button>
+    </form>
+    <p><a href="{{ url_for('hello', name='Student') }}">Try the dynamic hello route</a></p>
+</body>
+</html>

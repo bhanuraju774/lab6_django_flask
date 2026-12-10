@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Messages</title></head>
+<body>
+    <h1>Saved Messages</h1>
+    {% if messages %}
+        <ul>{% for message in messages %}<li>{{ message.text }}</li>{% endfor %}</ul>
+    {% else %}
+        <p>No messages have been added yet. Add entries through the Django admin panel.</p>
+    {% endif %}
+    <p><a href="{% url 'home' %}">Back to home</a></p>
+</body>
+</html>
